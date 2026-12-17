@@ -12,7 +12,21 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="vi">
+    <html lang="vi" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: `
+          (() => {
+            let mode;
+            try { mode = localStorage.getItem("antam.appearance"); } catch {}
+            if (mode !== "light" && mode !== "dark") mode = "system";
+            const root = document.documentElement;
+            root.dataset.appearance = mode;
+            root.dataset.scheme = mode === "system"
+              ? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light")
+              : mode;
+          })();
+        ` }} />
+      </head>
       <body>
         <Providers>{children}</Providers>
         <EventDecor />
