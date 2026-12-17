@@ -3,7 +3,6 @@ body:has(> [data-event-theme="christmas"]) {
   --nav: #153c35;
   --event-accent: #b3374c;
   --event-highlight: #81b8a1;
-  --event-wash: #d6ede4;
 }
 
 body:has(> [data-event-theme="new-year"]) {
@@ -11,7 +10,6 @@ body:has(> [data-event-theme="new-year"]) {
   --nav: #242545;
   --event-accent: #7958b9;
   --event-highlight: #cfaa54;
-  --event-wash: #e6dff8;
 }
 
 body:has(> [data-event-theme="tet"]) {
@@ -19,13 +17,6 @@ body:has(> [data-event-theme="tet"]) {
   --nav: #53272d;
   --event-accent: #b5343b;
   --event-highlight: #c2872d;
-  --event-wash: #f8e1af;
-}
-
-body:has(> .event-decor) .workspace-grid {
-  background-image: radial-gradient(ellipse at top right, var(--event-wash), transparent 58%);
-  background-repeat: no-repeat;
-  background-size: 100% min(420px, 50vh);
 }
 
 .event-theme-picker {
@@ -112,7 +103,7 @@ body:has(> .event-decor) main:has(> section form input[autocomplete="current-pas
 }
 
 body:has(> .event-decor) .workspace-grid {
-  background-image:linear-gradient(140deg,var(--teal-soft),transparent 520px);
+  background-image: linear-gradient(140deg, var(--teal-soft), var(--canvas) 520px);
 }
 body:has(> .event-decor) .workspace-grid thead,
 body:has(> .event-decor) .workspace-grid tbody tr:hover {
