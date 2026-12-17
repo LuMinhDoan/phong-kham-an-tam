@@ -25,6 +25,13 @@ export default function DatePicker({p,today}:{p:Period;today:string}){
   function reset(){
     setFrom(p.from);setTo(p.to);setMonth(p.to.slice(0,7));setMode(p.period);
   }
+  function position(){
+    const panel=dialog.current,button=trigger.current;
+    if(!panel?.open||!button)return;
+    const r=button.getBoundingClientRect();
+    panel.style.left=Math.max(10,Math.min(r.left,window.innerWidth-panel.offsetWidth-12))+"px";
+    panel.style.top=Math.max(10,Math.min(r.bottom+8,window.innerHeight-panel.offsetHeight-12))+"px";
+  }
   function show(){
     reset();
     dialog.current?.showModal();
@@ -34,13 +41,6 @@ export default function DatePicker({p,today}:{p:Period;today:string}){
     window.addEventListener("resize",position);
     return ()=>window.removeEventListener("resize",position);
   },[]);
-  function position(){
-    const panel=dialog.current,button=trigger.current;
-    if(!panel?.open||!button)return;
-    const r=button.getBoundingClientRect();
-    panel.style.left=Math.max(10,Math.min(r.left,window.innerWidth-panel.offsetWidth-12))+"px";
-    panel.style.top=Math.max(10,Math.min(r.bottom+8,window.innerHeight-panel.offsetHeight-12))+"px";
-  }
   function choose(key:Period["period"]){
     setMode(key);
     if(key==="custom"){setFrom("");setTo("");return}
