@@ -3,7 +3,7 @@
 import { usePathname, useRouter } from "next/navigation";
 import Link from "next/link";
 import { useQueryClient } from "@tanstack/react-query";
-import { Activity, CalendarDays, ChevronRight, ClipboardList, LayoutDashboard, LogOut, Menu, Settings2, ShieldCheck, Stethoscope, UsersRound, X } from "lucide-react";
+import { Activity, ChartColumn, CalendarDays, ChevronRight, ClipboardList, LayoutDashboard, LogOut, Menu, Settings2, ShieldCheck, Stethoscope, UsersRound, X } from "lucide-react";
 import { useState } from "react";
 import { SessionProvider, type SessionView } from "@/components/session-context";
 import { Button } from "@/components/ui/button";
@@ -11,6 +11,7 @@ import { cn } from "@/lib/utils";
 
 const staffNav = [
   { href: "/dashboard", label: "Tổng quan", icon: LayoutDashboard },
+  { href: "/statistics", label: "Thống kê", icon: ChartColumn },
   { href: "/patients", label: "Bệnh nhân", icon: UsersRound },
   { href: "/appointments", label: "Lịch hẹn", icon: CalendarDays },
   { href: "/clinical", label: "Bệnh án", icon: Stethoscope },
@@ -28,6 +29,7 @@ export function AppShell({session,children}:{session:SessionView;children:React.
   const pathname=usePathname();const router=useRouter();const queryClient=useQueryClient();const [mobileOpen,setMobileOpen]=useState(false);const isPatient=session.roles.includes("PATIENT");
   const roleSet=new Set(session.roles);
   const nav=isPatient?patientNav:staffNav.filter(item=>
+    (item.href!=="/statistics"||roleSet.has("CLINIC_MANAGER"))&&
     (item.href!=="/patients"||["SUPER_ADMIN","CLINIC_MANAGER","RECEPTIONIST"].some(role=>roleSet.has(role)))&&
     (item.href!=="/clinical"||roleSet.has("DOCTOR"))&&
     (item.href!=="/catalog"||["SUPER_ADMIN","CLINIC_MANAGER"].some(role=>roleSet.has(role)))&&

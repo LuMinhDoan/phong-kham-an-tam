@@ -194,3 +194,18 @@ Các integration test dùng PostgreSQL Testcontainers; cần Docker đang chạy
 ## Phạm vi phiên bản
 
 Hệ thống tập trung vào quản lý tài khoản, hồ sơ bệnh nhân, lịch hẹn và quy trình khám chữa bệnh tại một phòng khám. Các chức năng thanh toán/hóa đơn, kho vật tư, CRM, labo, SMS/Zalo và vận hành nhiều cơ sở chưa thuộc phạm vi hiện tại. Hệ thống sử dụng dữ liệu tổng hợp; không nhập dữ liệu bệnh nhân thật vào môi trường local. Xem [giới hạn và roadmap](docs/roadmap/limits.md).
+
+## Thống kê quản lý và dữ liệu mẫu năm 2026
+
+Đăng nhập bằng tài khoản quản lý `manager@antam.local` với mật khẩu do bootstrap tạo trên máy. Mở [Thống kê](http://localhost:3000/statistics) để lọc theo bác sĩ, chọn khoảng ngày theo giờ Việt Nam hoặc xuất CSV. Giao diện có chủ đề Noel, Tết Dương lịch và Tết Nguyên đán.
+
+Để dựng lại dữ liệu thống kê trên **máy mới**, chạy ứng dụng theo [hướng dẫn](docs/huong-dan-chay.md) với cấu hình demo mặc định. Đợi các dịch vụ khởi động xong. Tại thư mục gốc dự án, chạy bằng PowerShell 7.3 trở lên với Docker Compose đang hoạt động.
+
+```powershell
+pwsh -File ./scripts/demo2026/load.ps1
+```
+
+- Chỉ dùng trên môi trường demo mới. Trình nạp từ chối cơ sở dữ liệu đã có lịch hẹn. Nếu đã có dữ liệu thì bỏ qua bước này.
+- Chọn khoảng 01/01/2026 đến 17/12/2026. Bộ mẫu có 6 bác sĩ, 6 ghế, 12 dịch vụ, 3.932 hồ sơ giả lập và 6.268 lịch, gồm 5.484 hoàn thành, 529 hủy và 255 vắng mặt.
+- Bản mẫu dùng mã bệnh nhân thay thế. Không chứa 12 lịch ngoài nhóm giả lập trên máy phát triển, tài khoản bổ sung, bệnh án hay tệp cấu hình riêng.
+- Hai dịch vụ lưu dữ liệu riêng. Nếu nạp lịch thất bại sau khi tạo hồ sơ mẫu, khắc phục nguyên nhân rồi chạy lại. Hồ sơ đã tạo được nhận diện theo ID.

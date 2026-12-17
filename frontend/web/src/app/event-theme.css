@@ -390,6 +390,29 @@ body:has(> .event-decor) :is(
   .workspace-grid .grid[class~="xl:grid-cols-4"] > article.soft-card::before {display:none!important}
 }
 
+/* Login benefits: soften scenery behind icons and keep a deeper tint behind text. */
+body:has(> .event-decor) main:has(input[autocomplete="current-password"]) > section:first-child .grid-cols-3 > div {
+  --glass-top:color-mix(in srgb,var(--nav) 89%,white);
+  background:linear-gradient(180deg,
+    color-mix(in srgb,var(--glass-top) 56%,transparent),
+    color-mix(in srgb,var(--nav) 70%,transparent) 60%,
+    color-mix(in srgb,var(--nav) 74%,transparent));
+  border-color:rgb(255 255 255 / 19%);
+  box-shadow:inset 0 1px rgb(255 255 255 / 6%);
+  backdrop-filter:blur(8px);
+  text-shadow:0 1px 2px rgb(0 0 0 / 16%);
+}
+body:has(> .event-decor) main:has(input[autocomplete="current-password"]) > section:first-child .grid-cols-3 > div > p {
+  color:white;
+}
+body:has(> .event-decor) main:has(input[autocomplete="current-password"]) > section:first-child .grid-cols-3 > div > svg {
+  color:color-mix(in srgb,white 75%,var(--glow));
+}
+body:has(> .event-decor) main:has(input[autocomplete="current-password"]) > section:first-child .grid-cols-3 > div::before {
+  width:min(66px,46%);
+  right:10%;
+  opacity:.9;
+}
 body:has(> .event-decor) aside:has(> nav[aria-label="Điều hướng chính"]) {
   --side-crown:48%;
   background:
