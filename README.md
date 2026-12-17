@@ -145,11 +145,10 @@ Mỗi service sở hữu dữ liệu riêng; giao tiếp giữa service dùng AP
 
 ## Chạy ứng dụng local
 
-Yêu cầu: Windows, Docker Desktop ở chế độ Linux containers, Docker Compose v2. Mở PowerShell tại thư mục dự án:
+Cài Docker Desktop (Linux containers, Compose v2) và PowerShell 7.3 trở lên. Mở Docker Desktop rồi chạy tại thư mục gốc của dự án sau khi clone hoặc pull.
 
 ```powershell
-.\scripts\bootstrap.ps1
-docker --context default compose --env-file .env -f infrastructure/compose/docker-compose.yml up --build --wait --wait-timeout 300 -d
+pwsh -File ./start.ps1
 ```
 
 Sau khi các container healthy, truy cập:
@@ -201,13 +200,8 @@ Hệ thống tập trung vào quản lý tài khoản, hồ sơ bệnh nhân, l�
 
 Đăng nhập bằng tài khoản quản lý `manager@antam.local` với mật khẩu do bootstrap tạo trên máy. Mở [Thống kê](http://localhost:3000/statistics) để lọc theo bác sĩ, chọn khoảng ngày theo giờ Việt Nam hoặc xuất CSV. Giao diện có chủ đề Noel, Tết Dương lịch và Tết Nguyên đán.
 
-Để dựng lại dữ liệu thống kê trên **máy mới**, chạy ứng dụng theo [hướng dẫn](docs/huong-dan-chay.md) với cấu hình demo mặc định. Đợi các dịch vụ khởi động xong. Tại thư mục gốc dự án, chạy bằng PowerShell 7.3 trở lên với Docker Compose đang hoạt động.
+Lệnh khởi động tạo cấu hình riêng trên từng máy, dựng các dịch vụ và tự nạp dữ liệu khi cơ sở dữ liệu còn ở trạng thái demo ban đầu. Chạy lại cùng lệnh sau khi pull. Nếu đã có lịch hẹn hoặc danh mục đã thay đổi số lượng, chương trình bỏ qua bước nạp mẫu. Dữ liệu nhập thêm trên từng máy không đồng bộ qua Git.
 
-```powershell
-pwsh -File ./scripts/demo2026/load.ps1
-```
-
-- Chỉ dùng trên môi trường demo mới. Trình nạp từ chối cơ sở dữ liệu đã có lịch hẹn. Nếu đã có dữ liệu thì bỏ qua bước này.
-- Chọn khoảng 01/01/2026 đến 17/12/2026. Bộ mẫu có 6 bác sĩ, 6 ghế, 12 dịch vụ, 3.932 hồ sơ giả lập và 6.268 lịch, gồm 5.484 hoàn thành, 529 hủy và 255 vắng mặt.
-- Bản mẫu dùng mã bệnh nhân thay thế. Không chứa 12 lịch ngoài nhóm giả lập trên máy phát triển, tài khoản bổ sung, bệnh án hay tệp cấu hình riêng.
-- Hai dịch vụ lưu dữ liệu riêng. Nếu nạp lịch thất bại sau khi tạo hồ sơ mẫu, khắc phục nguyên nhân rồi chạy lại. Hồ sơ đã tạo được nhận diện theo ID.
+- Chọn từ 01/01/2026 đến 17/12/2026 để xem toàn bộ 6.280 lịch mẫu, gồm 5.484 hoàn thành, 529 hủy, 255 vắng mặt, 7 đã đến, 3 đã xác nhận và 2 đã đặt.
+- Có 3.934 hồ sơ gồm cả tài khoản bệnh nhân demo, 6 bác sĩ, 6 ghế và 12 dịch vụ. Các lịch bổ sung dùng dữ liệu giả lập. Không chia sẻ tệp .env, thông tin đăng nhập hoặc bản sao dữ liệu riêng.
+- Nếu nạp lịch thất bại sau khi tạo hồ sơ mẫu, sửa nguyên nhân và chạy lại cùng lệnh. Các hồ sơ mẫu được nhận diện theo ID.
