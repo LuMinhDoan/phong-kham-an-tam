@@ -18,12 +18,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           (() => {
             let mode;
             try { mode = localStorage.getItem("antam.appearance"); } catch {}
-            if (mode !== "light" && mode !== "dark") mode = "system";
-            const root = document.documentElement;
-            root.dataset.appearance = mode;
-            root.dataset.scheme = mode === "system"
-              ? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light")
-              : mode;
+            document.documentElement.dataset.scheme = mode === "dark" ? "dark" : "light";
           })();
         ` }} />
       </head>

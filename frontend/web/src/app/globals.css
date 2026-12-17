@@ -97,27 +97,21 @@
 
 /* Independent of the seasonal palette. */
 .appearance {
-  display: inline-flex;
-  flex: none;
-  align-items: center;
-  padding: 3px;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  background: var(--paper);
-  box-shadow: 0 2px 6px #10232208;
-}
-.appearance button {
-  width: 32px;
-  height: 32px;
   display: grid;
   place-items: center;
-  color: var(--muted);
+  flex: none;
+  width: 40px;
+  height: 40px;
   border-radius: 50%;
+  color: var(--teal-dark);
+  background: var(--paper);
+  border: 1px solid var(--line);
   cursor: pointer;
 }
-.appearance button:hover { color: var(--ink); background: var(--canvas); }
-.appearance button[aria-pressed=true] { color: var(--teal-dark); background: var(--teal-soft); }
-.appearance button:focus-visible { outline: 2px solid var(--teal); outline-offset: 1px; }
+.appearance:hover { background: var(--teal-soft); }
+.appearance:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
+.appearance .lucide-sun, html[data-scheme=dark] .appearance .lucide-moon { display: none; }
+html[data-scheme=dark] .appearance .lucide-sun { display: block; color: #ffda88; }
 main:has(input[autocomplete="current-password"]) .appearance {
   position: absolute;
   top: 18px;

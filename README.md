@@ -6,7 +6,7 @@
 
 ## Mục tiêu và chức năng
 
-Chọn **Sáng**, **Theo hệ thống** (mặc định) hoặc **Tối** ở bên trái tên tài khoản. Trên điện thoại, cụm nút nằm cạnh ảnh đại diện. Trình duyệt ghi nhớ lựa chọn này độc lập với chủ đề lễ hội.
+Nhấn biểu tượng mặt trăng bên trái tên tài khoản để chuyển sang chế độ tối, hoặc mặt trời để trở về chế độ sáng. Trên điện thoại, nút nằm cạnh ảnh đại diện. Trình duyệt ghi nhớ lựa chọn này độc lập với chủ đề lễ hội.
 
 - Quản lý tài khoản và quyền theo vai trò: lễ tân, bác sĩ, bệnh nhân, quản lý.
 - Tạo, sửa và tìm kiếm hồ sơ hành chính bệnh nhân; xóa hồ sơ chưa sử dụng, lưu trữ/khôi phục và liên kết hồ sơ với tài khoản.
